@@ -1,0 +1,6 @@
+Package {
+    name: "blood_loop"
+    version: "0.1.0"
+    entry: "blood_loop.main"
+    toolchain: "0.0.23"
+}

@@ -1,0 +1,47 @@
+namespace blood_loop
+
+@derive(std.Json)
+pub struct Item { pub sku: u64, pub name: str, pub qty: u64, pub price_cents: u64 }
+
+@derive(std.Json)
+pub struct Order { pub customer: str, pub items: Vec<Item> }
+
+@derive(std.Json)
+pub struct Line { pub sku: u64, pub name: str, pub qty: u64, pub total_cents: u64 }
+
+@derive(std.Json)
+pub struct Quote {
+    pub customer: str,
+    pub lines: Vec<Line>,
+    pub subtotal_cents: u64,
+    pub tax_cents: u64,
+    pub total_cents: u64,
+}
+
+    fn quote(order: Order) -> Quote {
+        let lines: Vec<Line> = Vec.with_capacity(order.items.len())
+        let subtotal: u64 = 0
+        for item in order.items {
+            let total = item.qty * item.price_cents
+            subtotal += total
+            lines.push(Line { sku: item.sku, name: item.name.clone(), qty: item.qty, total_cents: total })
+        }
+        let tax = subtotal * 21 / 100
+        Quote { customer: order.customer.clone(), lines: move lines, subtotal_cents: subtotal, tax_cents: tax, total_cents: subtotal + tax }
+    }
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow, std.json.Bad } {
+    provide { std.sys.Host } {
+        let a = std.os.args()
+        let body = std.sys.Fs.read_text(a[0])?
+        let n = std.num.parse_u64(a[1])?
+        let start = std.perf.now_ns()
+        let bytes: u64 = 0
+        for _ in 0..n {
+            let order = std.json.decode<Order>(body)?
+            bytes += std.json.encode(quote(order)).len()
+        }
+        let ns = std.perf.now_ns() - start
+        std.sys.Stdio.write_out("blood ${n * 1000000000 / ns} orders/s, $bytes bytes out\n")?
+    }
+}

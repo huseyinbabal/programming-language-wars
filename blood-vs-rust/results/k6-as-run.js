@@ -1,0 +1,4 @@
+import http from 'k6/http'; import exec from 'k6/execution';
+export const options={scenarios:{s:{executor:'constant-arrival-rate',rate:+__ENV.RATE,timeUnit:'1s',duration:__ENV.DUR||'20s',preAllocatedVUs:400,maxVUs:400}},summaryTrendStats:['avg','med','p(95)','p(99)','max']};
+const bodies=[];for(let k=0;k<200;k++){const items=[];for(let i=0;i<50;i++)items.push({sku:k*100+i,name:`Wireless Keyboard Model ${k}-${i}`,qty:(k+i)%5+1,price_cents:1999+k*31+i*137});let s=0;items.forEach(x=>s+=x.qty*x.price_cents);bodies.push([JSON.stringify({customer:`Customer ${k}`,items}),s+Math.floor(s*21/100)]);}
+let n=0;export default function(){const b=bodies[(exec.vu.idInTest*7+n++)%200];const r=http.post(__ENV.U,b[0],{headers:{'Content-Type':'application/json'},timeout:'10s'});if(r.status===200&&!r.body.includes(`"total_cents":${b[1]}}`))exec.test.abort('wrong answer '+r.body.slice(0,200));}

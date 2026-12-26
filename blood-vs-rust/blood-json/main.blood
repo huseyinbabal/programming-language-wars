@@ -1,0 +1,82 @@
+namespace blood_json
+
+@derive(std.Json)
+pub struct Item { pub sku: u64, pub name: str, pub qty: u64, pub price_cents: u64 }
+
+@derive(std.Json)
+pub struct Order { pub customer: str, pub items: Vec<Item> }
+
+@derive(std.Json)
+pub struct Line { pub sku: u64, pub name: str, pub qty: u64, pub total_cents: u64 }
+
+@derive(std.Json)
+pub struct Quote {
+    pub customer: str,
+    pub lines: Vec<Line>,
+    pub subtotal_cents: u64,
+    pub tax_cents: u64,
+    pub total_cents: u64,
+}
+
+@derive(http.Api)
+pub service Api {
+    @http.get(path: "/ping")
+    fn ping() -> str
+
+    @http.post(path: "/orders/quote")
+    @http.body(order)
+    fn quote(order: Order) -> Quote
+}
+
+pub layer Api.Live: Api {
+    fn ping() -> str { "pong" }
+
+    fn quote(order: Order) -> Quote {
+        let lines: Vec<Line> = Vec.with_capacity(order.items.len())
+        let subtotal: u64 = 0
+        for item in order.items {
+            let total = item.qty * item.price_cents
+            subtotal += total
+            lines.push(Line { sku: item.sku, name: item.name.clone(), qty: item.qty, total_cents: total })
+        }
+        let tax = subtotal * 21 / 100
+        Quote { customer: order.customer.clone(), lines: move lines, subtotal_cents: subtotal, tax_cents: tax, total_cents: subtotal + tax }
+    }
+}
+
+priv fn env_u64(name: str, fallback: u64) -> u64 needs { std.sys.Env } {
+    match std.sys.Env.var(name) {
+        .Some(v) => std.num.parse_u64(v) ?? fallback
+        .None => fallback
+    }
+}
+
+/// One worker: its own listener on the shared port and its own reactor.
+priv fn serve_worker(addr: u32, port: u16) needs { std.sys.Net, std.sys.Poll, std.sys.Clock }
+    fails { std.sys.IoError, http.RouteConflict } {
+    let listener = http.listen_reuseport_on(addr, port)?
+    defer std.sys.Net.close_quiet(move listener)
+    provide { Api.Live, Api.Http.App } {
+        http.serve_on(listener, http.ServeOptions {}) { _ => .Continue }?
+    }
+}
+
+pub fn main() {
+    provide { std.sys.Host, std.tasks.PoolTasks } {
+        let workers = env_u64("WORKERS", 1)
+        let port = env_u64("PORT", 8091).to_u16()
+        let addr: u32 = if env_u64("PUBLIC", 0) == 1 { http.ANY_ADDR } else { http.LOOPBACK }
+        std.sys.Stdio.eprintln("blood: port $port, $workers workers")
+        scope {
+            let jobs: Vec<std.tasks.Task<(), std.tasks.NoError>> = Vec.new_linear()
+            for id in 0..workers {
+                let job: std.tasks.Task<(), std.tasks.NoError> = fork {
+                    let done: Option<()> = try serve_worker(addr, port)
+                    if done is .None { std.sys.Stdio.eprintln("worker $id stopped with an error") }
+                }
+                jobs.push_linear(move job)
+            }
+            for job in move jobs { job.join_ok() }
+        }
+    }
+}

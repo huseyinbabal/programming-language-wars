@@ -1,0 +1,37 @@
+started blood-json
+blood-json-5000-1 rps 4999 med 0.281829 p95 0.373188 p99 0.455953 failed 0 reqs 75001 core1_idle 82.78 rss_kb 3300 load_idle 71.77 
+blood-json-10000-1 rps 9999 med 0.268584 p95 0.367257 p99 0.536398 failed 0 reqs 150001 core1_idle 65.01 rss_kb 3344 load_idle 65.04 
+blood-json-15000-1 rps 14999 med 0.277561 p95 0.6284278999999994 p99 3.1851132600000187 failed 0 reqs 225003 core1_idle 47.49 rss_kb 3348 load_idle 59.52 
+blood-json-20000-1 rps 19992 med 0.289001 p95 3.9609657000000023 p99 9.149910180000001 failed 0 reqs 299907 core1_idle 39.05 rss_kb 3592 load_idle 52.59 
+blood-json-30000-1 rps 26969 med 13.275433 p95 16.7087914 p99 23.63759068 failed 0 reqs 404565 core1_idle 28.94 rss_kb 4252 load_idle 41.78 
+started rust-hyper
+rust-hyper-5000-1 rps 4999 med 0.28456 p95 0.379465 p99 0.456171 failed 0 reqs 75001 core1_idle 78.99 rss_kb 10436 load_idle 71.44 
+rust-hyper-10000-1 rps 9999 med 0.278311 p95 0.379219 p99 0.52777 failed 0 reqs 150001 core1_idle 64.70 rss_kb 10616 load_idle 65.14 
+rust-hyper-15000-1 rps 14999 med 0.307916 p95 1.8107866999999997 p99 5.505906260000001 failed 0 reqs 225003 core1_idle 29.08 rss_kb 10724 load_idle 59.32 
+rust-hyper-20000-1 rps 19254 med 0.370974 p95 22.5017345 p99 23.25798582 failed 0 reqs 288832 core1_idle 33.39 rss_kb 10716 load_idle 53.18 
+rust-hyper-30000-1 rps 26365 med 5.142334 p95 22.10855595 p99 23.410524909999985 failed 0 reqs 395722 core1_idle 22.33 rss_kb 10704 load_idle 44.26 
+started rust-hyper
+rust-hyper-5000-2 rps 4999 med 0.291014 p95 0.388185 p99 0.497169 failed 0 reqs 75001 core1_idle 80.55 rss_kb 10368 load_idle 72.32 
+rust-hyper-10000-2 rps 9999 med 0.288589 p95 0.387335 p99 0.489214 failed 0 reqs 150001 core1_idle 55.06 rss_kb 10620 load_idle 65.59 
+rust-hyper-15000-2 rps 14999 med 0.316882 p95 2.2255751999999993 p99 7.394358820000036 failed 0 reqs 225003 core1_idle 32.35 rss_kb 10664 load_idle 59.13 
+rust-hyper-20000-2 rps 18521 med 21.625947 p95 23.085496600000003 p99 24.662885639999995 failed 0 reqs 277835 core1_idle 21.52 rss_kb 10700 load_idle 54.66 
+rust-hyper-30000-2 rps 24130 med 9.969455 p95 22.509985 p99 23.48285 failed 0 reqs 362501 core1_idle 24.69 rss_kb 10708 load_idle 41.60 
+started blood-json
+blood-json-5000-2 rps 4999 med 0.274451 p95 0.364795 p99 0.443565 failed 0 reqs 75001 core1_idle 81.94 rss_kb 3232 load_idle 71.07 
+blood-json-10000-2 rps 9999 med 0.272945 p95 0.373633 p99 0.519553 failed 0 reqs 150001 core1_idle 70.83 rss_kb 3232 load_idle 65.05 
+blood-json-15000-2 rps 14998 med 0.281215 p95 0.7131396499999999 p99 3.9285967900000034 failed 0 reqs 225222 core1_idle 42.56 rss_kb 3372 load_idle 59.19 
+blood-json-20000-2 rps 19963 med 0.2929665 p95 3.632676649999992 p99 8.791050629999997 failed 0 reqs 299478 core1_idle 37.55 rss_kb 3584 load_idle 52.13 
+blood-json-30000-2 rps 27407 med 1.354206 p95 16.2885173 p99 23.450075199999972 failed 0 reqs 411548 core1_idle 31.92 rss_kb 4236 load_idle 40.97 
+started blood-json
+blood-json-5000-3 rps 4999 med 0.278016 p95 0.369201 p99 0.43705 failed 0 reqs 75001 core1_idle 86.63 rss_kb 3340 load_idle 72.40 
+blood-json-10000-3 rps 9999 med 0.270024 p95 0.3707811 p99 0.5221433400000013 failed 0 reqs 150000 core1_idle 68.59 rss_kb 3340 load_idle 65.09 
+blood-json-15000-3 rps 14999 med 0.279354 p95 0.6568984 p99 3.186238880000022 failed 0 reqs 225003 core1_idle 44.32 rss_kb 3424 load_idle 59.75 
+blood-json-20000-3 rps 19989 med 0.302132 p95 4.39004359999999 p99 9.3769542 failed 0 reqs 299863 core1_idle 35.32 rss_kb 3780 load_idle 52.33 
+blood-json-30000-3 rps 27567 med 0.426706 p95 16.3633341 p99 23.520665 failed 0 reqs 413543 core1_idle 30.08 rss_kb 3892 load_idle 41.51 
+started rust-hyper
+rust-hyper-5000-3 rps 4999 med 0.288644 p95 0.382921 p99 0.466712 failed 0 reqs 75001 core1_idle 84.07 rss_kb 10288 load_idle 71.45 
+rust-hyper-10000-3 rps 9999 med 0.291574 p95 0.396262 p99 0.54084 failed 0 reqs 150001 core1_idle 53.30 rss_kb 10600 load_idle 65.39 
+rust-hyper-15000-3 rps 14999 med 0.301828 p95 1.7399820999999953 p99 5.855149120000005 failed 0 reqs 225003 core1_idle 35.35 rss_kb 10628 load_idle 59.73 
+rust-hyper-20000-3 rps 19294 med 0.358665 p95 22.328552 p99 23.837151579999997 failed 0 reqs 289847 core1_idle 32.27 rss_kb 10688 load_idle 53.26 
+rust-hyper-30000-3 rps 23120 med 9.962222 p95 23.772527499999995 p99 24.698856739999993 failed 0 reqs 347335 core1_idle 22.06 rss_kb 10688 load_idle 41.57 
+MAIN DONE

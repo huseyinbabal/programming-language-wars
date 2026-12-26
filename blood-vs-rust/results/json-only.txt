@@ -1,0 +1,6 @@
+blood 105703 orders/s, 1176900000 bytes out
+rust  60208 orders/s, 1176900000 bytes out
+blood 105549 orders/s, 1176900000 bytes out
+rust  60279 orders/s, 1176900000 bytes out
+blood 105868 orders/s, 1176900000 bytes out
+rust  60326 orders/s, 1176900000 bytes out
