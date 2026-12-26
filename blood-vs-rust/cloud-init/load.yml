@@ -1,7 +1,0 @@
-#cloud-config
-package_update: true
-packages: [ufw, iperf3, sysstat, curl]
-runcmd:
-  - ufw allow 22/tcp
-  - ufw --force enable
-  - touch /root/ready
